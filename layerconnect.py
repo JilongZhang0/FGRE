@@ -46,8 +46,4 @@ class SublayerConnection(nn.Module):
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x, sublayer, feature):
-        # the modified version by Harvard NLP
-        # return x + self.dropout(sublayer(self.norm(x)))
-        # the source version
-        # return self.norm(x + self.dropout(sublayer(x)))
         return self.AdaLN(x + self.dropout(sublayer(x)), feature)

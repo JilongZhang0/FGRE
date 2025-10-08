@@ -3,10 +3,6 @@ import torch.nn as nn
 import copy
 
 
-"""
-Produce N identical layers and package them together, the parameters in the network may be different
-"""
-
 RUN_EXAMPLES = True
 
 def is_interactive_notebook():

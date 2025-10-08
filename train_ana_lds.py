@@ -72,9 +72,6 @@ def train_worker(
     module = model
     is_main_process = True
     criterion =  weighted_mse_loss# (\Sigma(pre-lab)^2)/n
-    # criterion = nn.MSELoss() # (\Sigma(pre-lab)^2)/n
-    # criterion = LabelSmoothing(size=len(vocab_tgt), padding_idx=pad_idx, smoothing=0.1)
-    # criterion.cuda(gpu)
 
     '''Optimize and lr auto-update'''
     optimizer = torch.optim.Adam(
@@ -190,33 +187,6 @@ def train_worker(
 
 def train_model(config):
     train_worker(1, 1, config)
-
-
-# """Train and Load Model"""
-# def load_trained_model():
-#     config = {
-#         "batch_size": 32,
-#         "distributed": False,
-#         "num_epochs": 8,
-#         "accum_iter": 2,
-#         "base_lr": 1.0,
-#         "max_padding": 72,
-#         "warmup": 3000,
-#         "file_prefix": "analysis_test_",
-#     }
-#     model_path = "analysis_test_final.pth"
-#     if not exists(model_path):
-#         train_model(config)
-#
-#     model = make_model(N=1, d_model=3, h=1)
-#     model.load_state_dict(torch.load("analysis_test_final.pth"))
-#     return model
-#
-#
-# model = load_trained_model()
-#
-# # if is_interactive_notebook():
-# #     model = load_trained_model()
 
 """Train Model Only"""
 config = {

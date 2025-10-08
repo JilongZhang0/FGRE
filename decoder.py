@@ -4,9 +4,6 @@ import torch.nn as nn
 from prefunc import clones
 from layerconnect import LayerNorm, SublayerConnection, AdaptiveLayerNorm
 
-"""
-Decoder is made up of self_attn, src_attn, and feed forward
-"""
 class DecoderLayer(nn.Module):
     def __init__(self, size, self_attn, feed_forward, dropout):
         super(DecoderLayer, self).__init__()

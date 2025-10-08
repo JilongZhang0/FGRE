@@ -1,8 +1,5 @@
 import torch.nn as nn
 
-"""
-Implement FFN equation
-"""
 class PositionwiseFeedForward(nn.Module):
     def __init__(self, d_model, d_ff, d_out, dropout=0.1):
         super(PositionwiseFeedForward, self).__init__()

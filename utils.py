@@ -1,6 +1,3 @@
-"""
-utils.py: Define some utility functions
-"""
 import os
 import shutil
 import torch

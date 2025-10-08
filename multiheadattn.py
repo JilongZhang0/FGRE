@@ -24,11 +24,8 @@ Implement Multi Head Attention
 '''
 class MultiHeadedAttention(nn.Module):
     def __init__(self, h, d_model, dropout=0.1):
-        "Take in model size and number of heads"
         super(MultiHeadedAttention, self).__init__()
-        # d_model: dimension of model
         assert d_model % h == 0
-        # Assume d_v always equals d_k
         self.d_k = d_model // h
         self.h = h
         self.linears = clones(nn.Linear(d_model, d_model), 4)
@@ -41,18 +38,15 @@ class MultiHeadedAttention(nn.Module):
             mask = mask.unsqueeze(1)
         nbatches = query.size(0)
 
-        # 1) Do all the linear projections in batch from d_model => hxd_k
         query, key, value = [
             lin(x).view(nbatches, -1, self.h, self.d_k).transpose(1, 2)
             for lin, x in zip(self.linears, (query, key, value))
         ]
 
-        # 2) Apply attention on all the projected vectors in batch
         x, self.attn = attention(
             query, key, value, mask=mask, dropout=self.dropout
         )
 
-        # 3) concat using a view and apply a final linear
         x = (
             x.transpose(1, 2)
             .contiguous()

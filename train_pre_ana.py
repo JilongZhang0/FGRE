@@ -11,27 +11,18 @@ Batches and Masks
 
 class Batch_Ana:
     def __init__(self, src, lab, pad):
-        # src: source sequence, src~(batch_size, src_seq_len, d_model)
-        # lab: label sequence, lab~(batch_size)
-        # pad: position filling
         self.src = src # src~(batch_size, src_seq_len, d_model)
         self.src_mask = (src[:, :, 0] != pad).unsqueeze(-2) # src_mask~(batch_size, 1, src_seq_len)
         self.lab = lab # lab~(batch_size)
 
 class Batch_Ana_Lds:
     def __init__(self, src, lab, weights, pad):
-        # src: source sequence, src~(batch_size, src_seq_len, d_model)
-        # lab: label sequence, lab~(batch_size)
-        # pad: position filling
         self.src = src # src~(batch_size, src_seq_len, d_model)
         self.src_mask = (src[:, :, 0] != pad).unsqueeze(-2) # src_mask~(batch_size, 1, src_seq_len)
         self.weights = weights
         self.lab = lab # lab~(batch_size)
 
 
-"""
-Optimizer
-"""
 
 def rate(step, model_size, factor, warmup):
     if step == 0:
@@ -40,27 +31,17 @@ def rate(step, model_size, factor, warmup):
         model_size ** (-0.5) * min(step ** (-0.5), step * warmup ** (-1.5))
     )
 
-"""
-Loss
-"""
-
 def l1_loss(pres, labs):
     loss = abs(pres - labs)
     loss = torch.mean(loss)
     return loss
-
-"""
-Training Loop
-"""
 
 class SimpleLossCompute_Ana:
     def __init__(self, criterion):
         self.criterion = criterion
 
     def __call__(self, pre, lab):
-        # sloss = self.criterion(torch.log(pre), torch.log(lab)) # sloss = MSELoss(log)
         sloss = self.criterion(pre, lab).cuda()
-        # sloss = self.criterion(pre/lab, torch.ones(pre.size()).cuda())
         return sloss
 
 class SimpleLossCompute_Ana_Lds:
@@ -68,14 +49,10 @@ class SimpleLossCompute_Ana_Lds:
         self.criterion = criterion
 
     def __call__(self, pre, lab, weights):
-        # sloss = self.criterion(torch.log(pre), torch.log(lab)) # sloss = MSELoss(log)
         sloss = self.criterion(pre, lab, weights).cuda()
-        # sloss = self.criterion(pre/lab, torch.ones(pre.size()).cuda())
         return sloss
 
 def accuracy_compute(pre, lab):
-    # pre, lab ~ (batch_size)
-    # err_range = torch.mean((abs(pre-lab))/lab) # relative
     err_range = torch.mean(abs(pre-lab))  # absolute
     return err_range
 

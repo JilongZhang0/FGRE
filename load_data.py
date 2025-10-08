@@ -99,10 +99,6 @@ def load_label_data(file_path = '../datasets/GCN/5w_error_samples_index.csv'):
     for c in file_data:
         label.append(float(c)*100) # label = 100 * accuracy
 
-    # print(label[0])
-    # print(label[-1])
-    # print(len(label))
-
     label = torch.tensor(label)
     # print(label)
 

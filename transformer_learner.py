@@ -107,11 +107,7 @@ class transformer_trainer():
 
         label_set = label_set.cuda(device)
         data_set = data_set.cuda(device)
-        # weights_set = prepare_weights(label_set, re_weight='inverse', lds=True)
 
-        """
-        Generate Train dataset and Validation dataset
-        """
         train_src_set = data_set[:4000]  # train_src_set ~ (8000, 100, 3)
         valid_src_set = data_set[4000:]  # valid_src_set ~ (2000, 100, 3)
         train_lab_set = label_set[:4000]  # train_lab_set ~ (8000)
